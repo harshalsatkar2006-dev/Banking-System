@@ -1,3 +1,4 @@
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -5,16 +6,14 @@
 #define MAX 100
 
 // Transaction Queue Node
-struct Transaction 
-{
+struct Transaction {
     char type[10];
     float amount;
     struct Transaction* next;
 };
 
 // Customer Structure
-struct Customer 
-{
+struct Customer {
     int accNo;
     float balance;
     int isActive;
@@ -28,8 +27,7 @@ float totalDeposit = 0;
 float totalWithdrawal = 0;
 
 // Create Transaction Node
-struct Transaction* createTransaction(char type[], float amount) 
-{
+struct Transaction* createTransaction(char type[], float amount) {
     struct Transaction* temp = (struct Transaction*)malloc(sizeof(struct Transaction));
     strcpy(temp->type, type);
     temp->amount = amount;
@@ -38,8 +36,7 @@ struct Transaction* createTransaction(char type[], float amount)
 }
 
 // Enqueue Transaction (FIFO)
-void enqueue(struct Customer *cust, char type[], float amount) 
-{
+void enqueue(struct Customer *cust, char type[], float amount) {
     struct Transaction* temp = createTransaction(type, amount);
 
     if (cust->rear == NULL) {
@@ -51,10 +48,8 @@ void enqueue(struct Customer *cust, char type[], float amount)
 }
 
 // Open Account
-void openAccount() 
-{
-    if (customerCount >= MAX) 
-    {
+void openAccount() {
+    if (customerCount >= MAX) {
         printf("Bank is full!\n");
         return;
     }
@@ -73,10 +68,8 @@ void openAccount()
 }
 
 // Find Customer
-int findCustomer(int accNo) 
-{
-    for (int i = 0; i < customerCount; i++) 
-    {
+int findCustomer(int accNo) {
+    for (int i = 0; i < customerCount; i++) {
         if (bank[i].accNo == accNo && bank[i].isActive)
             return i;
     }
@@ -84,8 +77,7 @@ int findCustomer(int accNo)
 }
 
 // Deposit
-void deposit(int index) 
-{
+void deposit(int index) {
     float amount;
     printf("Enter amount to Deposit: ");
     scanf("%f", &amount);
@@ -99,14 +91,12 @@ void deposit(int index)
 }
 
 // Withdraw
-void withdraw(int index) 
-{
+void withdraw(int index) {
     float amount;
     printf("Enter amount to Withdraw: ");
     scanf("%f", &amount);
 
-    if (amount > bank[index].balance) 
-    {
+    if (amount > bank[index].balance) {
         printf("Insufficient Balance!\n");
         return;
     }
@@ -120,8 +110,7 @@ void withdraw(int index)
 }
 
 // Account Menu
-void accountMenu(int index) 
-{
+void accountMenu(int index) {
     int choice;
 
     printf("\nAccount No: %d\n", bank[index].accNo);
@@ -142,8 +131,7 @@ void accountMenu(int index)
 void bankInfo() {
     float totalBalance = 0;
 
-    for (int i = 0; i < customerCount; i++) 
-    {
+    for (int i = 0; i < customerCount; i++) {
         if (bank[i].isActive)
             totalBalance += bank[i].balance;
     }
@@ -154,16 +142,14 @@ void bankInfo() {
 }
 
 // Delete Account
-void deleteAccount() 
-{
+void deleteAccount() {
     int accNo;
     printf("Enter Account Number to Delete: ");
     scanf("%d", &accNo);
 
     int index = findCustomer(accNo);
 
-    if (index == -1) 
-    {
+    if (index == -1) {
         printf("Account not found!\n");
         return;
     }
@@ -173,12 +159,10 @@ void deleteAccount()
 }
 
 // Display Accounts
-void displayAccounts() 
-{
+void displayAccounts() {
     printf("\n--- Account Status ---\n");
 
-    for (int i = 0; i < customerCount; i++) 
-    {
+    for (int i = 0; i < customerCount; i++) {
         printf("Account No: %d -> %s\n",
                bank[i].accNo,
                bank[i].isActive ? "Active" : "Deleted");
@@ -211,11 +195,9 @@ int main() {
 
             index = findCustomer(accNo);
 
-            if (index == -1)
-            {
+            if (index == -1) {
                 printf("Account not found!\n");
-            } else 
-            {
+            } else {
                 accountMenu(index);
             }
             break;
